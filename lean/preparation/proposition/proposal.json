@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(n) is the multinomial coefficient of the digits of n.",
+      "id": "definition",
+      "lean_fragment": "(Nat.digits 10 n).multinomial",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = 1 iff n is equal to 0 or has only one nonzero digit (cf. A037124).",
+      "id": "unit-value",
+      "lean_fragment": "∀ n : Nat, digitCoefficient n = 1 ↔ ((Nat.digits 10 n).filter (· ≠ 0)).length ≤ 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-78d85ecec845882b1f77d04c333a49e1f7a8318a",
+  "reading": {
+    "en": {
+      "contribution": "Formalizes the exact unit-value criterion for every decimal expansion, including zero and repeated digits.",
+      "credit": "Stefano Spezia states the complete unit-value criterion in the fixed OEIS entry. The linked sequence records positive integers with one nonzero digit. The source explicitly includes zero.",
+      "motivation": "Stefano Spezia states the complete unit-value criterion in the fixed OEIS entry. The linked sequence records positive integers with one nonzero digit. The source explicitly includes zero.",
+      "statement": "For a nonnegative integer $n$ with decimal digits $d_1,\\ldots,d_r$, set\n$$a(n)=\\frac{(d_1+\\cdots+d_r)!}{d_1!\\cdots d_r!}.$$\nUse every digit position, including repeated digits, and take $0!=1$. In particular $a(0)=1$.\n\nFor every $n\\ge0$, the value $a(n)$ equals $1$ if and only if $n=0$ or its decimal expansion contains exactly one nonzero digit position.",
+      "title": "Decimal digit multinomial coefficients equal to one"
+    },
+    "zh": {
+      "contribution": "形式化任意十进制展开的单位值判据，包括零和重复数字。",
+      "credit": "Stefano Spezia 在固定版整数数列条目中给出系数等于一的完整判据。相关数列列出只有一个非零数位的正整数，原文明确包括零。",
+      "motivation": "Stefano Spezia 在固定版整数数列条目中给出系数等于一的完整判据。相关数列列出只有一个非零数位的正整数，原文明确包括零。",
+      "statement": "设非负整数 $n$ 的十进制数位依次为 $d_1,\\ldots,d_r$，令\n$$a(n)=\\frac{(d_1+\\cdots+d_r)!}{d_1!\\cdots d_r!}.$$\n相同数字在不同位置分别计入，约定 $0!=1$。特别地，$a(0)=1$。\n\n对所有 $n\\ge0$，有 $a(n)=1$ 当且仅当 $n=0$ 或 $n$ 的十进制表示中恰有一个数位非零。",
+      "title": "等于一的十进制数位多项式系数"
+    }
+  },
+  "repository": "lean4human/L4H-20270101-090341-328C-DecimalDigitMultinomialCoefficientEqualToOne",
+  "review_scope": {
+    "boundary_cases": "At zero Lean uses an empty list and the source uses a single zero digit. Both multinomials equal one. A single nonzero digit gives value one irrespective of any trailing zeros.",
+    "correspondence": {
+      "conclusion": "Formalizes the exact unit-value criterion for every decimal expansion, including zero and repeated digits.",
+      "correspondence": "Filtering out zeros leaves length at most one precisely when the number is zero or has one nonzero position.",
+      "definitions": "The list multinomial counts one category per digit position. It uses the digit value as the multiplicity of that category. Repeated digits remain separate positions.",
+      "hypotheses": "Leading zeros are absent from the canonical decimal expansion. Zero entries in the list contribute a factorial of one and zero to the sum.",
+      "reviewer": "site-review-ArZ23Tykhvx5YhIKfZoO3ZGue1Qhm83kSTVIFeXDZbU",
+      "scope": "Every nonnegative integer is in scope. Finite checks constrain candidate examples only.",
+      "source_statement": "The OEIS entry characterizes every index having multinomial value one and explicitly includes zero."
+    },
+    "dependencies": "The target uses Mathlib decimal lists and position-indexed multinomial coefficients. Its value has the ordinary factorial quotient and its indexing order does not affect the value.",
+    "domains": "All natural numbers with their ordinary base-ten expansion. Each digit position belongs to the list with its multiplicity.",
+    "nonvacuity": "The digit list and its finite multinomial exist for all natural inputs. The factorial product divides the factorial of the digit sum.",
+    "preparer": "site-publication-78d85ecec845882b1f77d04c333a49e1f7a8318a",
+    "reviewer": "site-review-ArZ23Tykhvx5YhIKfZoO3ZGue1Qhm83kSTVIFeXDZbU",
+    "source_sha256": "704781c0f00a1fa7a4ddaa90baba77b38f5deae2b6a2d2173ed927880363825c",
+    "target_digest": "e6a8d9a026f9ff8a8c8b05329488cde8dcaa13b425befdb5121bbaddeba465c9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stefano Spezia"
+    ],
+    "locator": "Stefano Spezia, OEIS A384955, revision twenty three, lines five through eight, the formula on line eight including zero and the reference to A037124.",
+    "path": "README.md",
+    "prior_credit": "Stefano Spezia states the complete unit-value criterion in the fixed OEIS entry. The linked sequence records positive integers with one nonzero digit. The source explicitly includes zero.",
+    "revision": "78d85ecec845882b1f77d04c333a49e1f7a8318a",
+    "sha256": "704781c0f00a1fa7a4ddaa90baba77b38f5deae2b6a2d2173ed927880363825c"
+  },
+  "source_digest": "704781c0f00a1fa7a4ddaa90baba77b38f5deae2b6a2d2173ed927880363825c",
+  "sources": {
+    "README.md": {
+      "sha256": "704781c0f00a1fa7a4ddaa90baba77b38f5deae2b6a2d2173ed927880363825c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Lemmas\nimport Mathlib.Data.Nat.Choose.Multinomial\n\ndef digitCoefficient (n : Nat) : Nat :=\n  (Nat.digits 10 n).multinomial\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, digitCoefficient n = 1 ↔ ((Nat.digits 10 n).filter (· ≠ 0)).length ≤ 1\n",
+    "state": "preparing",
+    "target_digest": "e6a8d9a026f9ff8a8c8b05329488cde8dcaa13b425befdb5121bbaddeba465c9"
+  },
+  "target_id": "proposition"
+}

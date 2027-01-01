@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "e6a8d9a026f9ff8a8c8b05329488cde8dcaa13b425befdb5121bbaddeba465c9",
-      "source": {
-        "revision": "78d85ecec845882b1f77d04c333a49e1f7a8318a",
-        "path": "README.md",
-        "sha256": "704781c0f00a1fa7a4ddaa90baba77b38f5deae2b6a2d2173ed927880363825c",
-        "authors": [
-          "Stefano Spezia"
-        ],
-        "locator": "Stefano Spezia, OEIS A384955, revision twenty three, lines five through eight, the formula on line eight including zero and the reference to A037124.",
-        "prior_credit": "Stefano Spezia states the complete unit-value criterion in the fixed OEIS entry. The linked sequence records positive integers with one nonzero digit. The source explicitly includes zero."
-      },
       "reading": {
         "en": {
           "statement": "For a nonnegative integer $n$ with decimal digits $d_1,\\ldots,d_r$, set\n$$a(n)=\\frac{(d_1+\\cdots+d_r)!}{d_1!\\cdots d_r!}.$$\nUse every digit position, including repeated digits, and take $0!=1$. In particular $a(0)=1$.\n\nFor every $n\\ge0$, the value $a(n)$ equals $1$ if and only if $n=0$ or its decimal expansion contains exactly one nonzero digit position.",
@@ -35,7 +23,43 @@
           "title": "等于一的十进制数位多项式系数",
           "value": "形式化任意十进制展开的单位值判据，包括零和重复数字。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At zero Lean uses an empty list and the source uses a single zero digit. Both multinomials equal one. A single nonzero digit gives value one irrespective of any trailing zeros.",
+        "correspondence": {
+          "conclusion": "Formalizes the exact unit-value criterion for every decimal expansion, including zero and repeated digits.",
+          "correspondence": "Filtering out zeros leaves length at most one precisely when the number is zero or has one nonzero position.",
+          "definitions": "The list multinomial counts one category per digit position. It uses the digit value as the multiplicity of that category. Repeated digits remain separate positions.",
+          "hypotheses": "Leading zeros are absent from the canonical decimal expansion. Zero entries in the list contribute a factorial of one and zero to the sum.",
+          "reviewer": "site-review-ArZ23Tykhvx5YhIKfZoO3ZGue1Qhm83kSTVIFeXDZbU",
+          "scope": "Every nonnegative integer is in scope. Finite checks constrain candidate examples only.",
+          "source_statement": "The OEIS entry characterizes every index having multinomial value one and explicitly includes zero."
+        },
+        "dependencies": "The target uses Mathlib decimal lists and position-indexed multinomial coefficients. Its value has the ordinary factorial quotient and its indexing order does not affect the value.",
+        "domains": "All natural numbers with their ordinary base-ten expansion. Each digit position belongs to the list with its multiplicity.",
+        "evidence": {
+          "audit_sha256": "48acbf4fce45a419741b2f112eeb1e5275baeee399d66727368c7698909d0144",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5caaeb97a7993eede6be132cd01d5df9fa6bff6d52d36840f461c8d22de2dd73"
+        },
+        "nonvacuity": "The digit list and its finite multinomial exist for all natural inputs. The factorial product divides the factorial of the digit sum.",
+        "preparer": "site-publication-78d85ecec845882b1f77d04c333a49e1f7a8318a",
+        "reviewer": "site-review-ArZ23Tykhvx5YhIKfZoO3ZGue1Qhm83kSTVIFeXDZbU",
+        "source_sha256": "704781c0f00a1fa7a4ddaa90baba77b38f5deae2b6a2d2173ed927880363825c",
+        "target_digest": "e6a8d9a026f9ff8a8c8b05329488cde8dcaa13b425befdb5121bbaddeba465c9"
+      },
+      "source": {
+        "authors": [
+          "Stefano Spezia"
+        ],
+        "locator": "Stefano Spezia, OEIS A384955, revision twenty three, lines five through eight, the formula on line eight including zero and the reference to A037124.",
+        "path": "README.md",
+        "prior_credit": "Stefano Spezia states the complete unit-value criterion in the fixed OEIS entry. The linked sequence records positive integers with one nonzero digit. The source explicitly includes zero.",
+        "revision": "78d85ecec845882b1f77d04c333a49e1f7a8318a",
+        "sha256": "704781c0f00a1fa7a4ddaa90baba77b38f5deae2b6a2d2173ed927880363825c"
+      },
+      "state": "ready",
+      "target_digest": "e6a8d9a026f9ff8a8c8b05329488cde8dcaa13b425befdb5121bbaddeba465c9"
     }
   }
 }

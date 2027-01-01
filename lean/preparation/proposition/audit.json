@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero Lean uses the empty digit list, whose multinomial is one. Treating zero as one zero digit gives that same value.",
+      "clause": "definition",
+      "conclusion": "The value is the specified natural multinomial coefficient, so its denominator divides the numerator.",
+      "definitions": "The base-ten digit function and List.multinomial use the sum and the product of factorials over positions.",
+      "dependencies": "Mathlib’s binomial product formula for a cons list gives the ordinary multinomial formula by induction.",
+      "hypotheses": "The only input restriction is a natural number. Repeated digits remain distinct positions of the list.",
+      "nonvacuity": "The function is defined even at zero, and at the two digits three and five it returns fifty-six.",
+      "quantifiers": "The natural input n ranges over nonnegative integers, and the digit list has one entry per position.",
+      "scope_and_credit": "Frozen lines five and seven specify Spezia’s coefficient, and the pinned decimal definition uses the same factorial quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero has no nonzero position. Ten has exactly one, while eleven has two and coefficient two.",
+      "clause": "unit-value",
+      "conclusion": "The coefficient equals one exactly when the count is at most one. On positive inputs this count must then be exactly one.",
+      "definitions": "The nonzero filter keeps positive decimal digits, and its length is the number of occupied nonzero positions.",
+      "dependencies": "List.multinomial_cons and choose_eq_one_iff yield the general list proof, which I checked at trust zero.",
+      "hypotheses": "There is no restriction on input beyond nonnegativity, and zero digits contribute factorial one.",
+      "nonvacuity": "The two directions both have instances, including zero and ten for equality and eleven for a strict increase.",
+      "quantifiers": "The statement ranges over all natural numbers and counts nonzero positions, including repeated digit symbols separately.",
+      "scope_and_credit": "Frozen line eight includes zero. The linked A037124 supplies the positive-only family, so the exception is preserved.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5caaeb97a7993eede6be132cd01d5df9fa6bff6d52d36840f461c8d22de2dd73",
+  "repository": "lean4human/L4H-20270101-090341-328C-DecimalDigitMultinomialCoefficientEqualToOne",
+  "reviewer_operation": "site-review-ArZ23Tykhvx5YhIKfZoO3ZGue1Qhm83kSTVIFeXDZbU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Frozen lines five and seven specify the multinomial, and line eight describes its complete unit-value locus including zero. The first Lean clause binds the coefficient over decimal positions. The second clause counts the nonzero positions for every natural input and includes precisely the zero case plus the positive one-position case.",
+  "source_digest": "704781c0f00a1fa7a4ddaa90baba77b38f5deae2b6a2d2173ed927880363825c",
+  "target_id": "proposition"
+}
