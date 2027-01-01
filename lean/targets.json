@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20270101-090341-328C-DecimalDigitMultinomialCoefficientEqualToOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "e6a8d9a026f9ff8a8c8b05329488cde8dcaa13b425befdb5121bbaddeba465c9",
+      "source": {
+        "revision": "78d85ecec845882b1f77d04c333a49e1f7a8318a",
+        "path": "README.md",
+        "sha256": "704781c0f00a1fa7a4ddaa90baba77b38f5deae2b6a2d2173ed927880363825c",
+        "authors": [
+          "Stefano Spezia"
+        ],
+        "locator": "Stefano Spezia, OEIS A384955, revision twenty three, lines five through eight, the formula on line eight including zero and the reference to A037124.",
+        "prior_credit": "Stefano Spezia states the complete unit-value criterion in the fixed OEIS entry. The linked sequence records positive integers with one nonzero digit. The source explicitly includes zero."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a nonnegative integer $n$ with decimal digits $d_1,\\ldots,d_r$, set\n$$a(n)=\\frac{(d_1+\\cdots+d_r)!}{d_1!\\cdots d_r!}.$$\nUse every digit position, including repeated digits, and take $0!=1$. In particular $a(0)=1$.\n\nFor every $n\\ge0$, the value $a(n)$ equals $1$ if and only if $n=0$ or its decimal expansion contains exactly one nonzero digit position.",
+          "title": "Decimal digit multinomial coefficients equal to one",
+          "value": "Formalizes the exact unit-value criterion for every decimal expansion, including zero and repeated digits."
+        },
+        "zh": {
+          "statement": "设非负整数 $n$ 的十进制数位依次为 $d_1,\\ldots,d_r$，令\n$$a(n)=\\frac{(d_1+\\cdots+d_r)!}{d_1!\\cdots d_r!}.$$\n相同数字在不同位置分别计入，约定 $0!=1$。特别地，$a(0)=1$。\n\n对所有 $n\\ge0$，有 $a(n)=1$ 当且仅当 $n=0$ 或 $n$ 的十进制表示中恰有一个数位非零。",
+          "title": "等于一的十进制数位多项式系数",
+          "value": "形式化任意十进制展开的单位值判据，包括零和重复数字。"
+        }
+      }
+    }
+  }
 }
